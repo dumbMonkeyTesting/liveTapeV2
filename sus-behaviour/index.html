@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sus behaviour live</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span>Live<span class="tape">Tape</span></span>
+      </div>
+      <label class="field">
+        <span>Alchemy key</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Your key here" />
+      </label>
+    </header>
+    <section class="pair-bar">
+      <div class="filter-anchor">
+        <span class="pair-label">New pairs filter</span>
+        <label class="watch-toggle"><input id="newWatch" type="checkbox" checked aria-label="Watch new pairs" /></label>
+        <button id="newFilterToggle" class="icon-button" type="button" aria-label="New pairs filter">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M4 5h16l-6.2 7.2v5.3l-3.6 1.8v-7.1L4 5z" />
+          </svg>
+        </button>
+        <div id="newFilterPop" class="filter-pop" hidden>
+          <div class="filter-head">
+            <strong>New</strong>
+            <button id="newFilterClose" class="icon-button" type="button" aria-label="Close">×</button>
+          </div>
+          <label class="metric">
+            <span>Age</span>
+            <input id="newAgeMin" inputmode="decimal" placeholder="Min" value="1" />
+            <em>min</em>
+            <input id="newAgeMax" inputmode="decimal" placeholder="Max" />
+            <em>min</em>
+          </label>
+          <label class="metric">
+            <span>MKT Cap</span>
+            <input id="newMcapMin" inputmode="decimal" placeholder="Min" value="8" />
+            <em>K</em>
+            <input id="newMcapMax" inputmode="decimal" placeholder="Max" />
+            <em>K</em>
+          </label>
+          <label class="metric">
+            <span>Volume</span>
+            <input id="newVolumeMin" inputmode="decimal" placeholder="Min" value="1" />
+            <em>K</em>
+            <input id="newVolumeMax" inputmode="decimal" placeholder="Max" />
+            <em>K</em>
+          </label>
+          <label class="metric">
+            <span>Holders</span>
+            <input id="newHoldersMin" inputmode="numeric" placeholder="Min" value="10" />
+            <em></em>
+            <input id="newHoldersMax" inputmode="numeric" placeholder="Max" />
+            <em></em>
+          </label>
+          <div class="socials">
+            <span>Socials</span>
+            <label><input id="newWantX" type="checkbox" /> X</label>
+            <label><input id="newWantWebsite" type="checkbox" /> Website</label>
+          </div>
+          <label class="metric side-row">
+            <span>Txn type</span>
+            <select id="newSide">
+              <option value="all">All</option>
+              <option value="buy">Buys Only</option>
+              <option value="sell">Sells Only</option>
+            </select>
+          </label>
+          <button id="newApply" type="button">Apply</button>
+        </div>
+      </div>
+      <div class="filter-anchor">
+        <span class="pair-label">Graduated filter</span>
+        <label class="watch-toggle"><input id="gradWatch" type="checkbox" checked aria-label="Watch graduated" /></label>
+        <button id="gradFilterToggle" class="icon-button" type="button" aria-label="Graduated filter">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M4 5h16l-6.2 7.2v5.3l-3.6 1.8v-7.1L4 5z" />
+          </svg>
+        </button>
+        <div id="gradFilterPop" class="filter-pop" hidden>
+          <div class="filter-head">
+            <strong>Graduated</strong>
+            <button id="gradFilterClose" class="icon-button" type="button" aria-label="Close">×</button>
+          </div>
+          <label class="metric">
+            <span>Age</span>
+            <input id="gradAgeMin" inputmode="decimal" placeholder="Min" />
+            <em>min</em>
+            <input id="gradAgeMax" inputmode="decimal" placeholder="Max" />
+            <em>min</em>
+          </label>
+          <label class="metric">
+            <span>MKT Cap</span>
+            <input id="gradMcapMin" inputmode="decimal" placeholder="Min" value="10" />
+            <em>K</em>
+            <input id="gradMcapMax" inputmode="decimal" placeholder="Max" />
+            <em>K</em>
+          </label>
+          <label class="metric">
+            <span>Volume</span>
+            <input id="gradVolumeMin" inputmode="decimal" placeholder="Min" value="1" />
+            <em>K</em>
+            <input id="gradVolumeMax" inputmode="decimal" placeholder="Max" />
+            <em>K</em>
+          </label>
+          <label class="metric">
+            <span>Holders</span>
+            <input id="gradHoldersMin" inputmode="numeric" placeholder="Min" value="20" />
+            <em></em>
+            <input id="gradHoldersMax" inputmode="numeric" placeholder="Max" />
+            <em></em>
+          </label>
+          <div class="socials">
+            <span>Socials</span>
+            <label><input id="gradWantX" type="checkbox" /> X</label>
+            <label><input id="gradWantWebsite" type="checkbox" /> Website</label>
+          </div>
+          <label class="metric side-row">
+            <span>Txn type</span>
+            <select id="gradSide">
+              <option value="all">All</option>
+              <option value="buy">Buys Only</option>
+              <option value="sell">Sells Only</option>
+            </select>
+          </label>
+          <button id="gradApply" type="button">Apply</button>
+        </div>
+      </div>
+      <label class="field compact">
+        <span>Min amnt</span>
+        <input id="minUsd" inputmode="decimal" placeholder="$" value="50" />
+      </label>
+      <label class="field compact">
+        <span>Age</span>
+        <input id="agedDays" inputmode="numeric" placeholder="Days" value="14" />
+      </label>
+      <button id="start" type="button">Start</button>
+      <button id="stop" type="button" class="ghost">Stop</button>
+    </section>
+    <p id="status" class="status"></p>
+    <section class="lane-block">
+      <h2>New pairs</h2>
+      <section class="boards pair-boards">
+        <section class="board">
+          <header class="board-title">Fresh wallets</header>
+          <div class="rows">
+            <table>
+              <thead>
+                <tr><th>Age</th><th>Type</th><th>Token</th><th>MC</th><th>USD</th><th>Trader</th><th>Bal</th></tr>
+              </thead>
+              <tbody id="newFreshBody"></tbody>
+            </table>
+            <div id="newFreshEmpty" class="empty">No fresh wallets yet</div>
+          </div>
+        </section>
+        <section class="board">
+          <header class="board-title">Aged wallets</header>
+          <div class="rows">
+            <table>
+              <thead>
+                <tr><th>Age</th><th>Type</th><th>Token</th><th>MC</th><th>USD</th><th>Last swap</th><th>Trader</th><th>Bal</th></tr>
+              </thead>
+              <tbody id="newAgedBody"></tbody>
+            </table>
+            <div id="newAgedEmpty" class="empty">No aged wallets yet</div>
+          </div>
+        </section>
+      </section>
+    </section>
+    <section class="lane-block">
+      <h2>Graduated</h2>
+      <section class="boards pair-boards">
+        <section class="board">
+          <header class="board-title">Fresh wallets</header>
+          <div class="rows">
+            <table>
+              <thead>
+                <tr><th>Age</th><th>Type</th><th>Token</th><th>MC</th><th>USD</th><th>Trader</th><th>Bal</th></tr>
+              </thead>
+              <tbody id="gradFreshBody"></tbody>
+            </table>
+            <div id="gradFreshEmpty" class="empty">No fresh wallets yet</div>
+          </div>
+        </section>
+        <section class="board">
+          <header class="board-title">Aged wallets</header>
+          <div class="rows">
+            <table>
+              <thead>
+                <tr><th>Age</th><th>Type</th><th>Token</th><th>MC</th><th>USD</th><th>Last swap</th><th>Trader</th><th>Bal</th></tr>
+              </thead>
+              <tbody id="gradAgedBody"></tbody>
+            </table>
+            <div id="gradAgedEmpty" class="empty">No aged wallets yet</div>
+          </div>
+        </section>
+      </section>
+    </section>
+    <div id="toast" class="toast" hidden>Wallet copied to clipboard</div>
+    <script type="module" src="/src/sus.js"></script>
+  </body>
+</html>

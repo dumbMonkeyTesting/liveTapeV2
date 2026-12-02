@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scan CA</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span>Live<span class="tape">Tape</span></span>
+      </div>
+      <label class="field">
+        <span>Alchemy key</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Your key here" />
+      </label>
+      <label class="field grow">
+        <span>Coin</span>
+        <input id="ca" type="text" autocomplete="off" spellcheck="false" placeholder="Montra token address, 0x…" />
+      </label>
+      <label class="field compact">
+        <span>Wallets</span>
+        <input id="walletCount" inputmode="numeric" value="20" />
+      </label>
+      <label class="field compact">
+        <span>Min buy</span>
+        <input id="minUsd" inputmode="decimal" placeholder="$" value="50" />
+      </label>
+      <button id="scan" type="button">Scan</button>
+    </header>
+    <p id="status" class="status"></p>
+    <section id="report"></section>
+    <script type="module" src="/src/scan.js"></script>
+  </body>
+</html>

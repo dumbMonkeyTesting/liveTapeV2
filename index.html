@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiveTape</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span>Live<span class="tape">Tape</span></span>
+        <button id="info" class="info" type="button" aria-label="Information">i</button>
+        <div id="infoPop" class="info-pop" hidden role="dialog">- Paste your Alchemy key. Sus behaviour live uses it for wallet history. Txn filter does not
+- The "All" field is for buys and sells
+- You can add more columns with the button from below
+
+Who needs this? Traders who want to monitor the devs, cabals or simply outflows and inflows.
+
+P.S: charts above 1s come from Montra. The 1s chart is built from trades. Size filters are in HYPE.</div>
+      </div>
+      <label class="field">
+        <span>Alchemy key</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Your key here" />
+      </label>
+      <label class="field grow">
+        <span>Coin</span>
+        <input id="ca" type="text" autocomplete="off" spellcheck="false" placeholder="Montra token address, 0x…" />
+      </label>
+      <button id="watch" type="button">Watch</button>
+      <button id="stop" type="button" class="ghost">Stop</button>
+    </header>
+    <p id="status" class="status"></p>
+    <section class="chart-wrap">
+      <div class="chart-head">
+        <h1 id="coinName">Market cap</h1>
+        <div id="frames" class="frames"></div>
+        <strong id="mcNow">—</strong>
+      </div>
+      <p id="chartNote" class="chart-note"></p>
+      <div id="chart"></div>
+    </section>
+    <section id="boards" class="boards"></section>
+    <button id="addColumn" class="add-column" type="button"><span>+</span> add more columns</button>
+    <p class="site-ca"><a id="coinLink" href="https://montramarkets.xyz/" target="_blank" rel="noopener">CA: <span id="coinAddress">token address</span></a></p>
+    <div id="toast" class="toast" hidden>Wallet copied to clipboard</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
